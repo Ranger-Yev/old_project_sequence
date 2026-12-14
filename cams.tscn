@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://cccbkm0qsjrru" path="res://Art/cams/admin_cam.png" id="12_3vh7m"]
 [ext_resource type="Texture2D" uid="uid://io70vummmsdm" path="res://Art/cams/collapsed_lab_cam.png" id="13_m11gb"]
 [ext_resource type="Texture2D" uid="uid://cyuco0tkemqnj" path="res://Art/cams/inside_outside_door.png" id="14_d654q"]
+[ext_resource type="Texture2D" uid="uid://pu7kr25x0onw" path="res://Art/Default.png" id="14_m11gb"]
 [ext_resource type="Texture2D" uid="uid://dpprqe6m1gfon" path="res://Art/cams/lobby_cam.png" id="15_vhund"]
 [ext_resource type="Texture2D" uid="uid://dd1nnw7lco0e8" path="res://Art/cams/outside_cam.png" id="16_7o50l"]
 
@@ -84,6 +85,22 @@ texture = ExtResource("15_vhund")
 [node name="Cam11" type="Sprite2D" parent="." unique_id=1929047293]
 position = Vector2(12097, 321)
 texture = ExtResource("16_7o50l")
+
+[node name="Default" type="Sprite2D" parent="." unique_id=2118110541]
+position = Vector2(13249, 321)
+texture = ExtResource("14_m11gb")
+
+[node name="Default2" type="Sprite2D" parent="." unique_id=289343663]
+position = Vector2(15466, 377)
+texture = ExtResource("14_m11gb")
+
+[node name="Default3" type="Sprite2D" parent="." unique_id=1052882308]
+position = Vector2(14357, 349)
+texture = ExtResource("14_m11gb")
+
+[node name="Default4" type="Sprite2D" parent="." unique_id=51462234]
+position = Vector2(16573, 375)
+texture = ExtResource("14_m11gb")
 
 [node name="Cam pawse x3" type="Timer" parent="." unique_id=655446485]
 wait_time = 2.0

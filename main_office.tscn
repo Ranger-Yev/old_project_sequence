@@ -50,6 +50,7 @@ wait_time = 0.2
 autostart = true
 
 [node name="Zero" type="Sprite2D" parent="." unique_id=1413482961]
+visible = false
 modulate = Color(0.012617188, 0.012617188, 0.012617188, 0.30588236)
 position = Vector2(303, 392)
 texture = ExtResource("7_iqa4g")

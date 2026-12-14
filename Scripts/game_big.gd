@@ -16,7 +16,7 @@ extends Node2D
 @onready var chm = $clock/clock_hand_mins
 @onready var chh = $clock/clock_hand_hours
 var chance_of_moving = 10
-var room_progress = 0
+var room_progress = 15
 var old_number
 var systems_running = 0 # number of systems currently running - for the surge/brown out feature
 var is_night_survived = false
@@ -27,6 +27,8 @@ var can_enemy_move = false
 func _process(_delta: float) -> void:
 	if room_progress == 15:
 		zero_at_your_door.visible = true
+	else:
+		zero_at_your_door.visible = false
 	if game_over:
 		_on_gameover_or_win()
 		
@@ -204,6 +206,7 @@ func _process(_delta: float) -> void:
 
 
 func _on_night_timer_timeout() -> void:
+	is_night_survived = true
 	win_or_loose.visible = true
 
 func _on_threat_move_timer_timeout() -> void:
