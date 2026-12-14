@@ -1,6 +1,5 @@
 extends Node2D
 
-@export var debug_prints = true
 @onready var hacking_terminal = $hacking_terminal
 @onready var main_office = $main_office
 @onready var zero_the_camera_threat = $"Open Cams/0"
