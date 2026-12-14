@@ -6,7 +6,7 @@
 [node name="Find_Imposter_MG" type="Node2D" unique_id=818872972]
 script = ExtResource("1_mupho")
 
-[node name="spawn_markers" type="Node" parent="." unique_id=16532887]
+[node name="spawn_markers" type="Node2D" parent="." unique_id=895157124]
 
 [node name="mark1" type="Marker2D" parent="spawn_markers" unique_id=363339284]
 position = Vector2(158, 66)
@@ -68,7 +68,7 @@ position = Vector2(758, 542)
 [node name="mark20" type="Marker2D" parent="spawn_markers" unique_id=821406341]
 position = Vector2(932, 547)
 
-[node name="fimg_sprites_go_here" type="Node" parent="." unique_id=1490063921]
+[node name="fimg_sprites_go_here" type="Node2D" parent="." unique_id=1778197403]
 
 [node name="text_engine" parent="." unique_id=944283554 instance=ExtResource("2_sunfc")]
 

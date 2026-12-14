@@ -11,7 +11,7 @@ var hacker_scene: PackedScene = preload("res://hacker/hacker.tscn")
 @onready var start_position = $start_of_terminal.position
 @onready var bg = $haxor_terminal
 @onready var x_button = $x_button
-@onready var mg_camera = $current_mg/mg_camera
+@onready var mg_camera = $mg_camera
 
 @onready var current_minigame = $current_mg
 @onready var parent = itself.get_parent()
@@ -82,12 +82,13 @@ func _process(_delta: float) -> void:
 
 func mg_setup() -> void:
 	var game_to_set_up = current_minigame.get_child(-1)
+	game_to_set_up.position = Vector2(0,0)
 	print(game_to_set_up.name)
 	match game_to_set_up.name:
-		"mg_find_imposter":
+		"Find_Imposter_MG":
 			print("imp")
 		
-		"mg_fishing_data":
+		"Fishing_Data":
 			print("fish")
 			
 	
@@ -124,11 +125,12 @@ func mg_run(mg) -> void: # starts up a mini-game scene (mg)
 		#print("Something went wrong. mg is <NULL>")
 		pass
 	else:
-		print("Minigame spawned!")
+		#print("Minigame spawned!")
 		var new_mg = mg.instantiate() as Node2D
-		print(new_mg)
+		#print(new_mg)
 		current_minigame.add_child(new_mg)
 		mg_playing = true
+		new_mg.position = current_minigame.position
 
 func text_hide_unhide() -> void: # might be a bad name, not sure what else to call it though
 	var is_letters_vis = text_engine.get_visibility()

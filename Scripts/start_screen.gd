@@ -12,16 +12,20 @@ extends Node2D
 @onready var camera_m = $MainCam
 @onready var instructions = $Directions/BigBackground
 
+var go_past_instuctions = false
 var frame_count = 0
 var modulate_num = 0
 
 func _ready() -> void:
 	icon.position = m1.position
 
-func _process(_delta: float) -> void:
-
+func _process(delta: float) -> void:
+	
+	instructonmodulator(delta) 
+	if go_past_instuctions and (camera_d.enabled == true and Input.is_action_just_pressed("Left Click")) or (camera_d.enabled == true and Input.is_action_just_pressed("Select")):
+		scary_bro.visible = false
 	# Up
-	if Input.is_action_just_pressed("ui_down"):
+	if Input.is_action_just_pressed("Down"):
 		if icon.position == m1.position:
 			icon.position = m2.position
 		elif icon.position == m2.position:
@@ -30,7 +34,7 @@ func _process(_delta: float) -> void:
 			pass
 	
 	# Down
-	if Input.is_action_just_pressed("ui_up"):
+	if Input.is_action_just_pressed("Up"):
 		if icon.position == m3.position:
 			icon.position = m2.position
 		elif icon.position == m2.position:
@@ -39,7 +43,7 @@ func _process(_delta: float) -> void:
 			pass
 	
 	# Selector
-	if Input.is_action_just_pressed("ui_accept"):
+	if Input.is_action_just_pressed("Select"):
 		if icon.position == m1.position:
 			camera_d.enabled = true
 			camera_m.enabled = false
@@ -69,11 +73,11 @@ func _process(_delta: float) -> void:
 	if camera_d.enabled:
 		if Input.is_action_just_pressed("Left Click"):
 			pass
-	if instructions.visible == true and Input.is_action_just_pressed("Left Click"):
-		scary_bro.visible = false
-	_instructonmodulator(_delta)
+	if (camera_d.enabled == true and Input.is_action_just_pressed("Left Click")) or (camera_d.enabled == true and Input.is_action_just_pressed("Select")):
+		go_past_instuctions = true
+	
 
-func _instructonmodulator(delta): #transitioning scenes with (STYLE!!) over here
+func instructonmodulator(delta): #transitioning scenes with (STYLE!!) over here
 	if scary_bro.visible != true:
 		modulate_num += 100*delta
 		if modulate_num >= 10:
