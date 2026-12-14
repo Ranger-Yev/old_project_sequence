@@ -51,6 +51,11 @@ one_shot = true
 [node name="GameOver&YouWin" parent="." unique_id=574797341 instance=ExtResource("5_4xpnr")]
 position = Vector2(637, 2507)
 
+<<<<<<< HEAD
+[node name="Zero\'sWaitTimer" type="Timer" parent="." unique_id=1861836183]
+wait_time = 10.0
+one_shot = true
+=======
 [node name="clock" type="Sprite2D" parent="." unique_id=885026706]
 position = Vector2(600, 100)
 scale = Vector2(0.5, 0.5)
@@ -65,6 +70,7 @@ texture = ExtResource("7_a3bsu")
 
 [node name="minute_clock_hand_timer" type="Timer" parent="." unique_id=1483799053]
 autostart = true
+>>>>>>> 890e30dadc4c908ed47aafaa28d7af77b33e714f
 
 [connection signal="timeout" from="Night Timer" to="." method="_on_night_timer_timeout"]
 [connection signal="timeout" from="ThreatMoveTimer" to="." method="_on_threat_move_timer_timeout"]
