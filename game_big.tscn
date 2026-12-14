@@ -64,7 +64,6 @@ scale = Vector2(1.5, 0.8)
 texture = ExtResource("7_a3bsu")
 
 [node name="minute_clock_hand_timer" type="Timer" parent="." unique_id=1483799053]
-wait_time = 0.1
 autostart = true
 
 [connection signal="timeout" from="Night Timer" to="." method="_on_night_timer_timeout"]
