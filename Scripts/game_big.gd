@@ -13,8 +13,6 @@ extends Node2D
 @onready var win_or_loose_text_b = $"GameOver&YouWin/WinOrLoose"
 @onready var win_or_loose_cam = $"GameOver&YouWin/Camera2D"
 @onready var zeros_waiting = $"Zero'sWaitTimer"
-var chance_of_moving = false
-var room_progress = 13
 @onready var mcht = $minute_clock_hand_timer
 @onready var chm = $clock/clock_hand_mins
 @onready var chh = $clock/clock_hand_hours
