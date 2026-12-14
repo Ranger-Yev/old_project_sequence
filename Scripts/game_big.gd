@@ -229,6 +229,8 @@ func _on_gameover_or_win() -> void:
 	else:
 		win_or_loose_text_b.text = "Y O U  D I E D . . ."
 		win_or_loose_text_s.text = "Sir, I'm here to report a casualty..."
+	main_office.lights_on = false
+	main_office.light.visible = false
 
 func _on_minute_clock_hand_timer_timeout() -> void:
 	mcht.start()
