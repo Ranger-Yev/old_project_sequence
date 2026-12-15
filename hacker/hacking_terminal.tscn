@@ -42,7 +42,6 @@ position = Vector2(832, -320)
 position = Vector2(1408, 4)
 enabled = false
 script = ExtResource("3_hg6ib")
-debug_mode = true
 
 [node name="mg_begin" type="Marker2D" parent="." unique_id=1776352851]
 position = Vector2(832, -320)
