@@ -3,7 +3,7 @@ extends Node2D
 @onready var itself = $"."
 @onready var sprite = $"sprite"
 
-var direction = 1#0 # -1 left, 1 right, 0 no direction
+var direction = 1 # -1 left, 1 right, 0 no direction
 @export var speed: float = 100.0
 
 var stop: bool = false
@@ -25,8 +25,8 @@ var color_array = [cheap_color, semi_cheap_color, middle_ground_color, semi_rich
 var go_positive = false
 
 func _process(delta: float) -> void:
-	if itself.global_position.x > positive_limit: go_positive = false
-	if itself.global_position.x < negative_limit: go_positive = true
+	if itself.position.x > positive_limit: go_positive = false
+	if itself.position.x < negative_limit: go_positive = true
 	if go_positive:
 		direction = 1
 		sprite.global_rotation_degrees = 0.0

@@ -18,11 +18,11 @@ var fish_of_data_scene: PackedScene = preload("res://hacker/capture_data_minigam
 # 4/5 row = 5-7 fish
 # 5/5 row = 1  SUPA FISH
 
-var row_1_fish_count: int
-var row_2_fish_count: int
-var row_3_fish_count: int
-var row_4_fish_count: int
-var row_5_fish_count: int
+var row_1_fish_count: int = 1
+var row_2_fish_count: int = 0
+var row_3_fish_count: int = 0
+var row_4_fish_count: int = 0
+var row_5_fish_count: int = 0
 var fca = [] # fish count array
 
 var stop_all = false
@@ -30,10 +30,9 @@ var value = 0
 
 func _ready() -> void:
 	var y_limits = Vector2(17.0, 520.0)
-	var x_limits = Vector2(0.0, 950.0)
-	if itself.get_parent() != null:
-		y_limits.x = -307.0; y_limits.y = 300.0
-		x_limits.x = -546.0; x_limits.y = 546.0
+	
+	var x_limits = Vector2(0.0, 1150.0)
+	print(x_limits)
 	
 	rod.position = Vector2(0, y_limits.x)
 	rod.set_limit(y_limits.x, y_limits.y)
@@ -62,7 +61,7 @@ func _ready() -> void:
 		
 	for i in range(0, fca[1]):
 		var new_data_fish = fish_of_data_scene.instantiate() as Node2D
-		new_data_fish.set_limits(0, 950)
+		new_data_fish.set_limits(x_limits.x, x_limits.y)
 		new_data_fish.add_speed(randf_range(-50, 26.0))
 		new_data_fish.position = Vector2(randf_range(x_limits.x, x_limits.y), row_2.position.y)
 		row_2.add_child(new_data_fish)
@@ -76,7 +75,7 @@ func _ready() -> void:
 	
 	for i in range(0, fca[2]):
 		var new_data_fish = fish_of_data_scene.instantiate() as Node2D
-		new_data_fish.set_limits(0, 950)
+		new_data_fish.set_limits(x_limits.x, x_limits.y)
 		new_data_fish.add_speed(randf_range(-50, 8.0))
 		new_data_fish.position = Vector2(randf_range(x_limits.x, x_limits.y),row_3.position.y)
 		row_2.add_child(new_data_fish)
@@ -90,7 +89,7 @@ func _ready() -> void:
 	
 	for i in range(0, fca[3]):
 		var new_data_fish = fish_of_data_scene.instantiate() as Node2D
-		new_data_fish.set_limits(0, 950)
+		new_data_fish.set_limits(x_limits.x, x_limits.y)
 		new_data_fish.add_speed(randf_range(-50, 0.0))
 		new_data_fish.position = Vector2(randf_range(x_limits.x, x_limits.y),row_4.position.y)
 		row_2.add_child(new_data_fish)
@@ -104,7 +103,7 @@ func _ready() -> void:
 		
 	for i in range(0, fca[3]):
 		var new_data_fish = fish_of_data_scene.instantiate() as Node2D
-		new_data_fish.set_limits(0, 950)
+		new_data_fish.set_limits(x_limits.x, x_limits.y)
 		new_data_fish.add_speed(randf_range(-50, -40))
 		new_data_fish.position = Vector2(randf_range(x_limits.x, x_limits.y),row_5.position.y)
 		row_2.add_child(new_data_fish)

@@ -27,9 +27,9 @@ func _process(delta: float) -> void:
 		itself.global_position.y = y_axis_negative_limit
 		vert_dir = 0
 	
-	if dir == 1 and itself.global_position.x > positive_limit:
+	if dir == 1 and itself.position.x > positive_limit:
 		dir = 0
-	if dir == -1 and itself.global_position.x < negative_limit:
+	if dir == -1 and itself.position.x < negative_limit:
 		dir = 0
 	itself.global_position.y += vert_dir * vert_speed * delta
 	itself.global_position.x += dir * speed * delta

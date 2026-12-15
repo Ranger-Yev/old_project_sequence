@@ -47,9 +47,6 @@ var num_of_hackers = 0
 var has_hacker = false
 var hacker_alarm_color = Color(0.693, 0.027, 0.085, 1.0)
 
-#@onready var test_phase_timer = $test_switcher
-#var test_string = "guest@tinkle-tboard-t415e-wifi1:~$ hackerAlarm -> NEW BREACH DETECTED&guest@tinkle-tboard-t415e-wifi1:~$ hackerAlarm -> found x intruders!!!&"
-#var test_phase = 0
 
 func _process(_delta: float) -> void:
 	text_engine.clear_all_loaded()
@@ -64,8 +61,6 @@ func _process(_delta: float) -> void:
 		text_engine.write(1, ter_out, 0.0625, start_position + Vector2(0,5), color)
 		mg_selector()
 	
-	#if test_phase_timer.is_stopped():
-		#test_phase_timer.start()
 	
 	if hacker_spawner_timer.is_stopped() and !has_hacker:
 		hacker_spawner_timer.start()
@@ -80,18 +75,16 @@ func _process(_delta: float) -> void:
 		if hackers.get_children() != []:
 			hackers.get_children()[0].set_num_hackers(1)
 
-func mg_setup() -> void:
-	var game_to_set_up = current_minigame.get_child(-1)
-	game_to_set_up.position = Vector2(0,0)
-	print(game_to_set_up.name)
+func mg_setup(game_to_set_up) -> void:
+	#print(game_to_set_up.name)
 	match game_to_set_up.name:
 		"Find_Imposter_MG":
-			print("imp")
-		
-		"Fishing_Data":
-			print("fish")
+			#print("imp")
+			pass # nothing ever happens
 			
-	
+		"Fishing_Data":
+			#print("fish")
+			game_to_set_up.scale = Vector2(1, 1)
 
 func mg_selector() -> void: # handles inputs for selecting which set of mini-games player wants to play.
 	if camera.enabled == true and Input.is_action_just_pressed("Select"):
@@ -105,7 +98,6 @@ func mg_selector() -> void: # handles inputs for selecting which set of mini-gam
 		mg_run(game_to_play)
 		camera.enabled = false
 		mg_camera.enabled = true
-		mg_setup()
 	
 	if Input.is_action_just_pressed("Up"):
 		mg_kh_or_gd = true
@@ -128,9 +120,10 @@ func mg_run(mg) -> void: # starts up a mini-game scene (mg)
 		#print("Minigame spawned!")
 		var new_mg = mg.instantiate() as Node2D
 		#print(new_mg)
+		mg_setup(new_mg)
 		current_minigame.add_child(new_mg)
 		mg_playing = true
-		new_mg.position = current_minigame.position
+		new_mg.global_position = current_minigame.global_position
 
 func text_hide_unhide() -> void: # might be a bad name, not sure what else to call it though
 	var is_letters_vis = text_engine.get_visibility()
@@ -164,23 +157,3 @@ func _on_x_button_input_event(_viewport: Node, event: InputEvent, _shape_idx: in
 		#print(main_office)
 		#print(main_office_cam)
 		main_office_cam.enabled = true
-
-#func _on_test_switcher_timeout() -> void:
-	#if test_phase == 0:
-		#test_string = 'guest@tinkle-tboard-t415e-wifi1:~$ cat letter.tscn
-		#&extends AnimatedSprite2D
-		#&
-		#&@onready var itself = $"."
-		#&
-		#&func set_color(c: Color):
-		#&    itself.modulate = c
-		#&func get_let():
-		#&    return itself.frame
-		#&
-		#&func set_let(i: int):
-		#&    itself.set_frame(i)
-		#'
-		#test_phase = 1
-	#else:
-		#test_string = 'Secondary test string'
-		#test_phase = 0
