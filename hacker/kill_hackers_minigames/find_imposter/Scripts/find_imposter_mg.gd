@@ -58,3 +58,6 @@ func _process(_delta: float) -> void:
 	else:
 		for sprite in all_fimg_sprites.get_children():
 			sprite.queue_free()
+
+func get_status() -> bool:
+	return game_won

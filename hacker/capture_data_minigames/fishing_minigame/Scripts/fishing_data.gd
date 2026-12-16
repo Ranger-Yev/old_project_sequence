@@ -117,16 +117,18 @@ func _ready() -> void:
 		new_data_fish.set_value(4)
 
 func _process(_delta: float) -> void:
-	
 	if !stop_all:
 		for row in all_rows:
 			for fish in row.get_children():
 				if fish.get_stop() == true:
+					for row2 in all_rows:
+						for fish2 in row2.get_children():
+							fish2.stop_this_fish()
+					value = rod.get_value_of_rod()
 					stop_all = true
+					#print(value)
+					#print(get_status())
 					#print("FISH STOP, ABORT ABORT ABORT")
-	else:
-		for row in all_rows:
-			for fish in row.get_children():
-				fish.stop_this_fish()
-		value = rod.get_value_of_rod()
-		#print(value)
+
+func get_status() -> int:
+	return value

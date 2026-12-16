@@ -98,6 +98,9 @@ func _on_data_loss_timer_timeout() -> void:
 func get_data() -> float:
 	return data
 
+func set_data(new_data: float) -> void:
+	data = new_data
+
 func set_phase(new_phase: int): # new_phase == 0 or 1 or 2
 	if new_phase > -1 and new_phase < 3:
 		phase = new_phase

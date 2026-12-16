@@ -53,19 +53,18 @@ func _process(_delta: float) -> void:
 	if mg_playing:
 		if current_minigame.get_child_count() != 0 and current_minigame.get_child(0).stop_all:
 			var mg_node = current_minigame.get_child(0)
+			#print(mg_node.stop_all)
 			camera.enabled = true
 			mg_camera.enabled = false
 			mg_playing = false
 			game_to_play = null
 			# names -> 
 			#print(mg_node.name)
-			match mg_node.name:
-				"Find_Imposter_MG":
-					info_processor(mg_node.game_won)
-					mg_node.queue_free()
-				"Fishing_Data":
-					info_processor(mg_node.value)
-					mg_node.queue_free()
+			var score = mg_node.get_status()
+			#print("status ", mg_node.get_status())
+			#print("score ", score)
+			info_processor(score)
+			mg_node.queue_free()
 		
 	if !mg_playing:
 		text_engine.clear_all_loaded()
@@ -94,6 +93,7 @@ func _process(_delta: float) -> void:
 			hackers.get_children()[0].set_num_hackers(1)
 
 func info_processor(info) -> void:
+	#print(info)
 	if typeof(info) == TYPE_BOOL:
 		if has_hacker and num_of_hackers > 0:
 			hackers.get_child(0).set_num_hackers(num_of_hackers - 1)
@@ -102,6 +102,8 @@ func info_processor(info) -> void:
 			data += info
 		else:
 			data = 100.0
+		if hackers.get_child_count() != 0:
+			hackers.get_child(0).set_data(data)
 
 func mg_selector() -> void: # handles inputs for selecting which set of mini-games player wants to play.
 	if camera.enabled == true and Input.is_action_just_pressed("Select"):
