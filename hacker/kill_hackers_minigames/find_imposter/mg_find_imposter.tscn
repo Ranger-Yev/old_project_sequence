@@ -71,6 +71,3 @@ position = Vector2(932, 547)
 [node name="fimg_sprites_go_here" type="Node2D" parent="." unique_id=1778197403]
 
 [node name="text_engine" parent="." unique_id=944283554 instance=ExtResource("2_sunfc")]
-
-[node name="game_win_lose_text_pos" type="Marker2D" parent="." unique_id=1605729298]
-position = Vector2(385, 307)

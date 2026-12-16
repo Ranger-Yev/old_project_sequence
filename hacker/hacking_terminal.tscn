@@ -46,6 +46,9 @@ script = ExtResource("3_hg6ib")
 [node name="mg_begin" type="Marker2D" parent="." unique_id=1776352851]
 position = Vector2(832, -320)
 
+[node name="mg_win_lose_text" type="Marker2D" parent="." unique_id=805918591]
+position = Vector2(1142, 1)
+
 [node name="mg_end" type="Marker2D" parent="." unique_id=1950917481]
 position = Vector2(1984, 328)
 

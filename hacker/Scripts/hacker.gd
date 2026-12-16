@@ -5,7 +5,7 @@ extends Node2D
 @onready var pop_ups = $pop_ups # node to store all pop-ups in
 @onready var hsfrtt = $hacker_spawner_fr_this_time # hacker spawner fr this time
 @onready var parent = null
-@onready var pap = null # parent of parent (hacking terminal should be default)
+@onready var pop = null # parent of parent (hacking terminal should be default)
 
 var pop_up_scene = preload("res://pop_up.tscn")
 var phase = 0 # 0 == <<PREVENTATIVE or BREACHING>>, 1 == <<CORRECTIVE or HACKED>>, 2 <<OFFENSIVE or RETURN_TO_SENDER>>
@@ -28,7 +28,7 @@ var run_once = false
 func _process(_delta: float) -> void:
 	if !check_for_parents and itself.get_parent().name == "hackers":
 		parent = itself.get_parent()
-		pap = parent.get_parent()
+		pop = parent.get_parent()
 		check_for_parents = 1
 		
 	if parent != null:
@@ -69,29 +69,29 @@ func _on_data_loss_timer_timeout() -> void:
 		#print("Phase 2 (1) -> ", hacker_spawn_points)
 		#print(hacker_spawn_points >= (data_loss_pts_threshold - (difficulty * 10)))
 		if hacker_spawn_points >= (data_loss_pts_threshold - (difficulty * 10)):
-			data = pap.get_data()
+			data = pop.get_data()
 			#print(data)
 			if data > 30.0:
 				data_loss = (data / 30) * ((difficulty * 0.1) + 1)
-				#if number_of_hackers > 1: # Modifies data loss by num of hackers
-					#data_loss *= (number_of_hackers * 0.75)
+				if number_of_hackers > 1: # Modifies data loss by num of hackers
+					data_loss *= (number_of_hackers * 0.55)
 				#print("Above 30.0 ", data_loss)
-				data_loss = pap.round_to_dec(data_loss,2)
+				data_loss = pop.round_to_dec(data_loss,2)
 				data -= data_loss
-				pap.round_to_dec(data, 2)
-				pap.set_data(data)
+				pop.round_to_dec(data, 2)
+				pop.set_data(data)
 			elif data < 30.0 and data > 1.0:
 				data_loss = (data / 40) * ((difficulty * 0.1) + 1)
-				#if number_of_hackers > 1: # Modifies data loss by num of hackers
-					#data_loss *= (number_of_hackers * 0.5)
+				if number_of_hackers > 1: # Modifies data loss by num of hackers
+					data_loss *= (number_of_hackers * 0.5)
 				#print("Below 30.0 and above 0.0 ", data_loss)
-				data_loss = pap.round_to_dec(data_loss,2)
+				data_loss = pop.round_to_dec(data_loss,2)
 				data -= data_loss
-				pap.round_to_dec(data, 2)
-				pap.set_data(data)
+				pop.round_to_dec(data, 2)
+				pop.set_data(data)
 			elif data < 1.0:
 				data = 0.0
-				pap.set_data(data)
+				pop.set_data(data)
 			hacker_spawn_points = 0.0
 				
 
@@ -113,7 +113,7 @@ func set_num_hackers(new_hackers: int):
 
 func _on_hacker_spawner_fr_this_time_timeout() -> void:
 	var random = randi_range(1,101)
-	if number_of_hackers < 4 and random > 99:
+	if number_of_hackers < 4 and random > 95:
 		number_of_hackers += 1
 
 #HACKING SIDE-TERMINAL{

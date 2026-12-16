@@ -6,7 +6,7 @@ extends Node2D
 @export var vert_speed: float = 450.0
 
 var y_axis_positive_limit = 620.0
-var y_axis_negative_limit = 0.0
+var y_axis_negative_limit = 40.0
 var vert_dir = 0
 var dir = 0
 var movement_disabled = false

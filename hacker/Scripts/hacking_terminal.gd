@@ -14,6 +14,7 @@ var hacker_scene: PackedScene = preload("res://hacker/hacker.tscn")
 @onready var mg_camera = $mg_camera
 
 @onready var current_minigame = $current_mg
+@onready var mg_text_pos = $mg_win_lose_text.position
 @onready var parent = itself.get_parent()
 @onready var main_office = parent.find_child("main_office")
 @onready var main_office_cam = main_office.find_child("Camera2D")
@@ -49,8 +50,25 @@ var hacker_alarm_color = Color(0.693, 0.027, 0.085, 1.0)
 
 
 func _process(_delta: float) -> void:
-	text_engine.clear_all_loaded()
+	if mg_playing:
+		if current_minigame.get_child_count() != 0 and current_minigame.get_child(0).stop_all:
+			var mg_node = current_minigame.get_child(0)
+			camera.enabled = true
+			mg_camera.enabled = false
+			mg_playing = false
+			game_to_play = null
+			# names -> 
+			#print(mg_node.name)
+			match mg_node.name:
+				"Find_Imposter_MG":
+					info_processor(mg_node.game_won)
+					mg_node.queue_free()
+				"Fishing_Data":
+					info_processor(mg_node.value)
+					mg_node.queue_free()
+		
 	if !mg_playing:
+		text_engine.clear_all_loaded()
 		mg_visual_select_code_cleaner()
 	
 		ter_out = ter_std_interface + ter_rep_hack_str_list[0] + str(num_of_hackers) + ter_rep_hack_str_list[1]
@@ -75,16 +93,15 @@ func _process(_delta: float) -> void:
 		if hackers.get_children() != []:
 			hackers.get_children()[0].set_num_hackers(1)
 
-func mg_setup(game_to_set_up) -> void:
-	#print(game_to_set_up.name)
-	match game_to_set_up.name:
-		"Find_Imposter_MG":
-			#print("imp")
-			pass # nothing ever happens
-			
-		"Fishing_Data":
-			#print("fish")
-			game_to_set_up.scale = Vector2(1, 1)
+func info_processor(info) -> void:
+	if typeof(info) == TYPE_BOOL:
+		if has_hacker and num_of_hackers > 0:
+			hackers.get_child(0).set_num_hackers(num_of_hackers - 1)
+	elif typeof(info) == TYPE_INT:
+		if data + info < 100.0:
+			data += info
+		else:
+			data = 100.0
 
 func mg_selector() -> void: # handles inputs for selecting which set of mini-games player wants to play.
 	if camera.enabled == true and Input.is_action_just_pressed("Select"):
@@ -120,10 +137,12 @@ func mg_run(mg) -> void: # starts up a mini-game scene (mg)
 		#print("Minigame spawned!")
 		var new_mg = mg.instantiate() as Node2D
 		#print(new_mg)
-		mg_setup(new_mg)
 		current_minigame.add_child(new_mg)
 		mg_playing = true
 		new_mg.global_position = current_minigame.global_position
+		#print(new_mg.name)
+		if new_mg.name == "Find_Imposter_Mg":
+			new_mg.text_pos = mg_text_pos
 
 func text_hide_unhide() -> void: # might be a bad name, not sure what else to call it though
 	var is_letters_vis = text_engine.get_visibility()

@@ -170,7 +170,7 @@ func write(font: int, str_to_convert: String, size: float, start_pos: Vector2, c
 						pos.x -= 16 * size
 			var let = arr[i]
 			var new_letter = letter.instantiate() as AnimatedSprite2D
-			new_letter.global_position = pos
+			new_letter.position = pos
 			letters.add_child(new_letter)
 			new_letter.animation = font_name
 			match font: # error handling (if index of character too big, divide and use remainder as index

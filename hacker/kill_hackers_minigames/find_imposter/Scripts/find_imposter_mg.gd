@@ -7,15 +7,15 @@ var limits = [Vector2(-576.0, -324.0), Vector2(576.0, 324.0)]
 @export var num_of_fimg_sprites = 5
 @export var num_of_fimg_imposters = 1
 
-@onready var text_engine = $"../../text_engine"
+@onready var text_engine = $"./../../text_engine"
 
-@onready var text_pos = $game_win_lose_text_pos.position
-
+var text_pos: Vector2
+var text_pos_offset = Vector2(1000, 0)
 
 var win_text = "You spotted the imposter! 1 hacker loses their life."
 var lose_text = "You did not spot the imposter. Try again."
 
-var game_ended = false
+var stop_all = false
 var game_won = false
 
 func _ready() -> void:
@@ -46,15 +46,15 @@ func _ready() -> void:
 				num_of_fimg_imposters -= 1
 
 func _process(_delta: float) -> void:
-	if !game_ended:
+	if !stop_all:
 		for sprite in all_fimg_sprites.get_children():
 			if sprite.clicked == true:
-				game_ended = true
+				stop_all = true
 				if sprite.is_imposter():
-					text_engine.write(1, win_text, 0.126, text_pos, Color(0.137, 0.313, 0.845, 1.0))
+					text_engine.write(1, win_text, 0.126, text_pos + text_pos_offset, Color(0.137, 0.313, 0.845, 1.0))
 					game_won = true
 				elif !sprite.is_imposter():
-					text_engine.write(1, lose_text, 0.126, text_pos, Color(0.651, 0.196, 0.213, 1.0))
+					text_engine.write(1, lose_text, 0.126, text_pos + text_pos_offset, Color(0.651, 0.196, 0.213, 1.0))
 	else:
 		for sprite in all_fimg_sprites.get_children():
 			sprite.queue_free()

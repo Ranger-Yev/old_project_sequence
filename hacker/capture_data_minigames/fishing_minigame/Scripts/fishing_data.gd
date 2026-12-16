@@ -29,10 +29,10 @@ var stop_all = false
 var value = 0
 
 func _ready() -> void:
-	var y_limits = Vector2(17.0, 520.0)
+	var y_limits = Vector2(45.0, 520.0)
 	
 	var x_limits = Vector2(0.0, 1150.0)
-	print(x_limits)
+	#print(x_limits)
 	
 	rod.position = Vector2(0, y_limits.x)
 	rod.set_limit(y_limits.x, y_limits.y)
